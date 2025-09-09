@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-service
+  namespace: notification-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notification-service
+  template:
+    metadata:
+      labels:
+        app: notification-service
+    spec:
+      containers:
+      - name: notification-service
+        image: notification-service
+        ports:
+        - containerPort: 9000
+        env:
+        - name: REDIS_HOST
+          # value: redis-19370.c276.us-east-1-2.ec2.redns.redis-cloud.com:19370
+          value: redis.redis.svc.cluster.local
+        imagePullPolicy: Never

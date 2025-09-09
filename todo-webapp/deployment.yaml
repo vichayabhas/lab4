@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-webapp
+  namespace: todo-webapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-webapp
+  template:
+    metadata:
+      labels:
+        app: todo-webapp
+    spec:
+      containers:
+      - name: todo-webapp
+        image: todo-webapp
+        ports:
+        - containerPort: 3000
+        env:
+        - name: TODO_ENDPOINT
+          value: todo-service.todo-service.svc.cluster.local:8000
+        stdin: true       # <-- keep stdin open
+        tty: true         # <-- allocate TTY
+        imagePullPolicy: Never

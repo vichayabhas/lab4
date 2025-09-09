@@ -1,0 +1,202 @@
+Name:             nginx-deployment-97b549cff-lwwrn
+Namespace:        nginx
+Priority:         0
+Service Account:  default
+Node:             docker-desktop/192.168.65.3
+Start Time:       Mon, 08 Sep 2025 12:34:46 +0700
+Labels:           app=nginx
+                  pod-template-hash=97b549cff
+Annotations:      <none>
+Status:           Running
+IP:               10.1.1.56
+IPs:
+  IP:           10.1.1.56
+Controlled By:  ReplicaSet/nginx-deployment-97b549cff
+Containers:
+  nginx:
+    Container ID:   docker://b0158592324c76ebfd0bb9bc28bb715a569ce66dca43605bc8fa2c75b9e44485
+    Image:          nginx:latest
+    Image ID:       docker-pullable://nginx@sha256:33e0bbc7ca9ecf108140af6288c7c9d1ecc77548cbfd3952fd8466a75edefe57
+    Port:           8000/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Mon, 08 Sep 2025 13:06:55 +0700
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+      Started:      Mon, 08 Sep 2025 13:01:43 +0700
+      Finished:     Mon, 08 Sep 2025 13:01:43 +0700
+    Ready:          True
+    Restart Count:  11
+    Environment:    <none>
+    Mounts:
+      /etc/nginx/nginx.conf from nginx-config-volume (rw,path="nginx.conf")
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-phvls (ro)
+Conditions:
+  Type              Status
+  Initialized       True 
+  Ready             True 
+  ContainersReady   True 
+  PodScheduled      True 
+Volumes:
+  nginx-config-volume:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      nginx-config
+    Optional:  false
+  kube-api-access-phvls:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason   Age                  From     Message
+  ----     ------   ----                 ----     -------
+  Warning  BackOff  40m (x138 over 71m)  kubelet  Back-off restarting failed container nginx in pod nginx-deployment-97b549cff-lwwrn_nginx(9369eac3-94f9-4f95-8d54-b2ce1f84c1d2)
+
+
+Name:             nginx-deployment-97b549cff-zlnwm
+Namespace:        nginx
+Priority:         0
+Service Account:  default
+Node:             docker-desktop/192.168.65.3
+Start Time:       Mon, 08 Sep 2025 12:34:46 +0700
+Labels:           app=nginx
+                  pod-template-hash=97b549cff
+Annotations:      <none>
+Status:           Running
+IP:               10.1.1.57
+IPs:
+  IP:           10.1.1.57
+Controlled By:  ReplicaSet/nginx-deployment-97b549cff
+Containers:
+  nginx:
+    Container ID:   docker://03a381b92ae232511a06a82cf4d1a2dfa41d4477401b54e5132218b8870f8d05
+    Image:          nginx:latest
+    Image ID:       docker-pullable://nginx@sha256:33e0bbc7ca9ecf108140af6288c7c9d1ecc77548cbfd3952fd8466a75edefe57
+    Port:           8000/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Mon, 08 Sep 2025 13:06:48 +0700
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+      Started:      Mon, 08 Sep 2025 13:01:35 +0700
+      Finished:     Mon, 08 Sep 2025 13:01:35 +0700
+    Ready:          True
+    Restart Count:  11
+    Environment:    <none>
+    Mounts:
+      /etc/nginx/nginx.conf from nginx-config-volume (rw,path="nginx.conf")
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-9ldt9 (ro)
+Conditions:
+  Type              Status
+  Initialized       True 
+  Ready             True 
+  ContainersReady   True 
+  PodScheduled      True 
+Volumes:
+  nginx-config-volume:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      nginx-config
+    Optional:  false
+  kube-api-access-9ldt9:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason   Age                  From     Message
+  ----     ------   ----                 ----     -------
+  Warning  BackOff  40m (x140 over 71m)  kubelet  Back-off restarting failed container nginx in pod nginx-deployment-97b549cff-zlnwm_nginx(08c7ba9a-0a0d-4dcf-8bad-a0cf622df917)
+
+
+Name:              nginx-proxy-service
+Namespace:         nginx
+Labels:            <none>
+Annotations:       <none>
+Selector:          app=nginx
+Type:              ClusterIP
+IP Family Policy:  SingleStack
+IP Families:       IPv4
+IP:                10.102.122.249
+IPs:               10.102.122.249
+Port:              <unset>  8000/TCP
+TargetPort:        8000/TCP
+Endpoints:         10.1.1.56:8000,10.1.1.57:8000
+Session Affinity:  None
+Events:            <none>
+
+
+Name:                   nginx-deployment
+Namespace:              nginx
+CreationTimestamp:      Mon, 08 Sep 2025 12:34:46 +0700
+Labels:                 <none>
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=nginx
+Replicas:               2 desired | 2 updated | 2 total | 2 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=nginx
+  Containers:
+   nginx:
+    Image:        nginx:latest
+    Port:         8000/TCP
+    Host Port:    0/TCP
+    Environment:  <none>
+    Mounts:
+      /etc/nginx/nginx.conf from nginx-config-volume (rw,path="nginx.conf")
+  Volumes:
+   nginx-config-volume:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      nginx-config
+    Optional:  false
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   nginx-deployment-97b549cff (2/2 replicas created)
+Events:          <none>
+
+
+Name:           nginx-deployment-97b549cff
+Namespace:      nginx
+Selector:       app=nginx,pod-template-hash=97b549cff
+Labels:         app=nginx
+                pod-template-hash=97b549cff
+Annotations:    deployment.kubernetes.io/desired-replicas: 2
+                deployment.kubernetes.io/max-replicas: 3
+                deployment.kubernetes.io/revision: 1
+Controlled By:  Deployment/nginx-deployment
+Replicas:       2 current / 2 desired
+Pods Status:    2 Running / 0 Waiting / 0 Succeeded / 0 Failed
+Pod Template:
+  Labels:  app=nginx
+           pod-template-hash=97b549cff
+  Containers:
+   nginx:
+    Image:        nginx:latest
+    Port:         8000/TCP
+    Host Port:    0/TCP
+    Environment:  <none>
+    Mounts:
+      /etc/nginx/nginx.conf from nginx-config-volume (rw,path="nginx.conf")
+  Volumes:
+   nginx-config-volume:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      nginx-config
+    Optional:  false
+Events:        <none>
